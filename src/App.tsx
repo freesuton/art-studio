@@ -11,6 +11,8 @@ import { fieldCheatSheet } from './fieldCheatSheetData'
 import WorkspaceToggle from './WorkspaceToggle'
 import Workspace from './Workspace'
 import PhotoCoach from './PhotoCoach'
+import MeadowFilm from './MeadowFilm'
+import { clipPoster, HERO_CLIP } from './meadowFilmData'
 import { useWorkspace } from './workspaceStore'
 import { motions } from './motionData'
 import { sheets, stages } from './data'
@@ -365,6 +367,11 @@ function Home({ favorites, toggle, language, setLanguage }: { favorites: string[
         <button aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
       </div>
       <main>
+        <button className="mf-entry" onClick={() => navigate('/meadow-film')}>
+          <span className="mf-entry-art" style={{ backgroundImage: `url(${clipPoster(HERO_CLIP)})` }} aria-hidden="true" />
+          <span><small>{language === 'en' ? 'PROJECT GUIDE · 12 STEPS' : '项目指南 · 12 步'}</small><strong>{language === 'en' ? 'Forest Meadow Fashion Film' : '森林草地时尚短片'}</strong><em>{language === 'en' ? 'From zero to a finished 60–90 second film: idea, location, wardrobe, camera settings, shot list, shoot day, edit, colour and export.' : '从零到成片：创意、勘景、服装、相机参数、镜头清单、拍摄日、剪辑、调色与导出，一步一步来。'}</em></span>
+          <span className="mf-entry-go">{language === 'en' ? 'Open the guide' : '打开指南'} <ArrowRight size={16} /></span>
+        </button>
         <StoryStructure language={language} />
         <section className="workflow-panel" aria-label={language === 'en' ? 'Solo filmmaking workflow' : '单人短片制作流程'}>
           <button className={`directing-trigger ${stage === 'directing' ? 'selected' : ''}`} onClick={() => selectStage('directing')} aria-current={stage === 'directing' ? 'page' : undefined}>
@@ -462,6 +469,7 @@ export default function App() {
     <Routes>
       <Route path="/workspace/*" element={<Workspace language={language} setLanguage={setLanguage} />} />
       <Route path="/coach" element={<PhotoCoach language={language} setLanguage={setLanguage} />} />
+      <Route path="/meadow-film/:step?" element={<MeadowFilm language={language} setLanguage={setLanguage} />} />
       <Route path="*" element={<Home favorites={favorites} toggle={toggle} language={language} setLanguage={setLanguage} />} />
     </Routes>
     <Routes>
